@@ -165,6 +165,8 @@ section.view{display:none}section.view.on{display:block}
 .show .pr small{display:block;font-size:11px;font-weight:700;margin-top:4px}
 .show b{font-size:18px}
 .show span{font-size:14px;color:var(--mute)}
+.tip{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:14px}
+.phr{padding:10px 0;border-top:1px solid var(--line)}.phr:first-of-type{border-top:0}.phr b{display:block}.phr span{color:var(--mute);font-size:14px}
 .check label{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);cursor:pointer;min-height:48px}
 .check label:first-of-type{border-top:0}
 .check input{width:24px;height:24px;flex:none;accent-color:var(--g)}
@@ -179,7 +181,9 @@ section.view{display:none}section.view.on{display:block}
 <section class="view" id="v-info">
   <h2 class="h2">Informações</h2>
   <div class="card"><h3>Broadway em conta</h3><p class="note" style="margin:2px 0 6px">Em cartaz em março/2027. Sorteio não é garantido: se não ganhar, tente o TKTS da Times Square no mesmo dia.</p><div id="shows"></div><div class="row" style="margin-top:6px"><a class="btn y" href="https://lottery.broadwaydirect.com/" target="_blank" rel="noopener">Sorteios Broadway Direct</a></div></div>
-  <div class="card check"><h3>Compras na Guitar Center</h3><p class="note" style="margin:2px 0 6px">Marque conforme for avançando. Fica salvo só neste celular.</p><div id="check"></div></div>
+  <div class="card"><h3>Guitar Center: entra, pega e sai</h3><p class="note" style="margin:2px 0 4px">A compra online é feita por outra pessoa. Na loja você só retira o pedido e compra o que faltar.</p><div class="steps" id="gcSteps"></div><div class="tip"><b>Quem faz o pedido:</b> coloque o nome de quem vai viajar como pessoa da retirada e encaminhe o e-mail "Ready for Pickup". Se não houver esse campo, ligue para a loja e avise.</div><div class="row" style="margin-top:12px"><a class="btn" href="tel:+19739210677">Ligar para a loja</a><a class="btn ghost" href="#mapa">Ver no mapa</a></div></div>
+  <div class="card check"><h3>Na hora da retirada</h3><p class="note" style="margin:2px 0 6px">Marque na loja. Fica salvo só neste celular.</p><div id="check"></div></div>
+  <div class="card"><h3>Frases úteis no balcão</h3><div id="phr"></div></div>
   <div class="card info"><h3>Volta ao Brasil</h3><div class="lbl" style="margin-top:8px">Cota da alfândega, por pessoa, chegando de avião</div><div class="big">US$ 1.000</div><ul><li>Acima da cota: 50% de imposto sobre o excedente. Declare na e-DBV.</li><li>Sem declarar e ser pego: mais 50% de multa.</li><li>Guitarra na Arajet: vai despachada, no hard case, até 32 kg. Afrouxe as cordas.</li><li>Pedais e encordoamentos na bagagem de mão.</li></ul></div>
   <div class="card"><h3>Emergência e contatos</h3><div id="tels"></div></div>
   <p class="note">Protótipo de teste. Preços e regras de dez/2026: confira antes de viajar.</p>
@@ -246,20 +250,17 @@ const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 
 const D=[
  {date:'2027-03-19',w:'Sex',dd:'19',t:'Chegada',a:[['05h20','Saída de São Paulo (GRU)','move'],['23h30','Chegada em Newark (EWR)','move','ewr'],['','AirTrain até a P4 e transfer até o hotel','move']],m:[['Jantar','Lanche rápido na Wawa (24h)','wawa']]},
- {date:'2027-03-20',w:'Sáb',dd:'20',t:'Guitar Center',a:[['10h30','Retirada na Guitar Center Springfield (Uber, ~20 min)','gc','gcs'],['','Testar guitarra e pedais na loja; comprar o case, se faltar','gc'],['Noite','Times Square com os letreiros acesos','sight','ts']],m:[['Café','Roc\u2019s Café','rocs'],['Almoço','Dreams Restaurant','dreams'],['Jantar','Joe\u2019s Pizza Broadway','joes']]},
+ {date:'2027-03-20',w:'Sáb',dd:'20',t:'Guitar Center',a:[['10h30','Retirar o pedido na Guitar Center Springfield (Uber, ~20 min)','gc','gcs'],['','Conferir os itens no balcão e comprar o que faltar (veja Info)','gc'],['Noite','Times Square com os letreiros acesos','sight','ts']],m:[['Café','Roc\u2019s Café','rocs'],['Almoço','Dreams Restaurant','dreams'],['Jantar','Joe\u2019s Pizza Broadway','joes']]},
  {date:'2027-03-21',w:'Dom',dd:'21',t:'Manhattan clássica',a:[['Manhã','Central Park','sight','cp'],['Noite','Broadway: Aladdin, MJ ou Wicked (veja Info)','sight','tkts']],m:[['Café','Andrews NYC Diner','andr'],['Almoço','Margon','margon'],['Jantar','Los Tacos No.1','tacos']]},
  {date:'2027-03-22',w:'Seg',dd:'22',t:'Lower Manhattan',a:[['Manhã','Barco da Estátua da Liberdade','sight','lib'],['Tarde','Memorial 11 de Setembro','sight','wtc']],m:[['Café','Johny\u2019s Luncheonette','johny'],['Almoço','Hungry Pearl','pearl'],['Jantar','Golden Mall FiDi','golden']]},
- {date:'2027-03-23',w:'Ter',dd:'23',t:'Union Square',free:1,a:[['','Guitar Center 14th St e arredores','gc','gcm']],m:[['Café','North Avenue Bakery','bakery'],['Almoço','Taboonette','taboon'],['Jantar','DORADO Tacos','dorado']]},
+ {date:'2027-03-23',w:'Ter',dd:'23',t:'Union Square',free:1,a:[['','Guitar Center 14th St: compras na loja, se precisar','gc','gcm']],m:[['Café','North Avenue Bakery','bakery'],['Almoço','Taboonette','taboon'],['Jantar','DORADO Tacos','dorado']]},
  {date:'2027-03-24',w:'Qua',dd:'24',t:'Dia livre',free:1,a:[['','A definir','sight']],m:[['Café','Roc\u2019s Café','rocs'],['Almoço e jantar','A definir','']]},
- {date:'2027-03-25',w:'Qui',dd:'25',t:'Preparar a volta',a:[['','Últimas pendências de compra','gc'],['','Montar o case: cordas frouxas, espaços preenchidos','gc'],['Noite','Dormir cedo: saída às 02h30','move']],m:[['Café','North Avenue Bakery','bakery'],['Jantar','Amelia\u2019s','amelia']]},
+ {date:'2027-03-25',w:'Qui',dd:'25',t:'Preparar a volta',a:[['','Montar o case: cordas frouxas, espaços preenchidos','gc'],['Noite','Dormir cedo: saída às 02h30','move']],m:[['Café','North Avenue Bakery','bakery'],['Jantar','Amelia\u2019s','amelia']]},
  {date:'2027-03-26',w:'Sex',dd:'26',t:'Partida',a:[['02h30','Saída para o aeroporto','move'],['05h30','Voo de Newark (EWR)','move','ewr'],['22h30','Chegada em São Paulo (GRU)','move']],m:[['Café','No aeroporto, depois da segurança','']]}
 ];
 
 const MS=[
- ['2027-02-22','Nova pesquisa de preços','Guitarra, pedal, encordoamentos e case'],
- ['2027-03-01','Fazer os pedidos','Janela de 01 a 05/03, retirada em Springfield'],
- ['2027-03-05','Último dia para pedir','Depois disso o prazo fica apertado'],
- ['2027-03-15','Conferir "Ready for Pickup"','E-mail da Guitar Center'],
+ ['2027-03-17','Receber o pedido pronto','Peça o e-mail "Ready for Pickup" e o nº do pedido'],
  ['2027-03-19','Embarque para Nova York','05h20 em Guarulhos']
 ];
 
@@ -304,7 +305,11 @@ document.getElementById('routes').innerHTML=R.map(r=>`<div class="card"><h3>${es
 // INFO
 const S=[['US$ 35','sorteio','Aladdin','New Amsterdam Theatre · a partir de US$ 68,25','Sorteio online: das 19h da véspera às 8h30 do dia'],['US$ 49','sorteio','MJ','Neil Simon Theatre · a partir de US$ 64,75','Sorteio online: na véspera, das 9h às 15h'],['US$ 30','sorteio','Wicked','Gershwin Theatre','Sorteio presencial: inscrição 2h30 antes da sessão']];
 document.getElementById('shows').innerHTML=S.map(s=>`<div class="show"><div class="pr">${esc(s[0])}<small>${esc(s[1])}</small></div><b>${esc(s[2])}</b><span>${esc(s[3])}</span><span>${esc(s[4])}</span></div>`).join('');
-const K=[['pesq','Nova pesquisa de preços (22/02)'],['ped','Pedidos feitos (até 05/03)'],['ready','E-mail "Ready for Pickup" recebido'],['ret','Retirada em Springfield'],['case','Hard case comprado'],['edbv','e-DBV preenchida, se passar da cota']];
+const G=[['Leve','Passaporte e o e-mail "Ready for Pickup" com o nº do pedido, no celular'],['No balcão','Diga que veio retirar um pedido online e mostre o nº e o passaporte'],['Confira','Abra as caixas, ligue a guitarra e os pedais, veja se não falta nada'],['Compre o que faltar','Hard case e encordoamentos no caixa, com cartão. Imposto de 6,625% em NJ'],['Guarde','Todas as notas: servem para a alfândega na volta']];
+document.getElementById('gcSteps').innerHTML=G.map((g,i)=>`<div class="step" style="--c:#2563eb"><span class="n">${i+1}</span><span><b>${esc(g[0])}</b><br>${esc(g[1])}</span></div>`).join('');
+const PH=[['Hi, I\u2019m here to pick up an online order.','Oi, vim retirar um pedido online.'],['Can I try it on an amp before I leave?','Posso testar num amplificador antes de sair?'],['Do you have a hard case for this guitar?','Tem um hard case para esta guitarra?'],['Can I get a printed receipt, please?','Pode me dar a nota impressa, por favor?']];
+document.getElementById('phr').innerHTML=PH.map(p=>`<div class="phr"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('');
+const K=[['doc','Passaporte e nº do pedido em mãos'],['ret','Pedido retirado'],['conf','Itens conferidos e testados'],['extra','Case e encordoamentos comprados, se precisar'],['nota','Notas guardadas'],['edbv','e-DBV na volta, se passar da cota']];
 let ck={};try{ck=JSON.parse(localStorage.getItem('gnyc-check')||'{}')}catch(e){}
 document.getElementById('check').innerHTML=K.map(k=>`<label><input type="checkbox" id="ck-${k[0]}" data-k="${k[0]}" ${ck[k[0]]?'checked':''}><span>${esc(k[1])}</span></label>`).join('');
 document.getElementById('check').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;ck[k]=e.target.checked;try{localStorage.setItem('gnyc-check',JSON.stringify(ck))}catch(x){}});
