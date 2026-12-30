@@ -62,7 +62,7 @@ section.view{display:none}section.view.on{display:block}
 .ios{margin:0;padding-left:22px;display:grid;gap:8px}
 .tix{display:grid;gap:10px}
 .tk{border-left:6px solid var(--c)}
-.tk .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tk .tkh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .tk h3{font-size:19px;margin:0}
 .tk .when{font-size:13px;font-weight:700;color:var(--mute);margin-top:2px}
 .tk .st{flex:none;font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;background:var(--c);color:#fff;white-space:nowrap}
@@ -335,7 +335,7 @@ const TIX=[
   url:'https://lottery.broadwaydirect.com/',b:'Abrir os sorteios'}
 ];
 let tk={};try{tk=JSON.parse(localStorage.getItem('gnyc-tix')||'{}')}catch(e){}
-const drawTix=()=>{document.getElementById('tix').innerHTML='<div class="tix">'+TIX.map(t=>{const d=diff(t.buy),done=tk[t.id];const st=done?'Comprado':d>0?`comprar até ${fdate(t.buy)}`:d===0?'comprar hoje':'comprar já';return `<div class="card tk${done?' done':''}" style="--c:${t.c}"><div class="top"><div><h3>${esc(t.n)}</h3><div class="when">${esc(t.when)} · ${esc(t.p)}</div></div><span class="st">${esc(st)}</span></div><ul>${t.it.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.b)}</a><label class="got"><input type="checkbox" data-t="${t.id}" ${done?'checked':''}>Já comprei</label></div>`}).join('')+'</div>'};
+const drawTix=()=>{document.getElementById('tix').innerHTML='<div class="tix">'+TIX.map(t=>{const d=diff(t.buy),done=tk[t.id];const st=done?'Comprado':d>0?`comprar até ${fdate(t.buy)}`:d===0?'comprar hoje':'comprar já';return `<div class="card tk${done?' done':''}" style="--c:${t.c}"><div class="tkh"><div><h3>${esc(t.n)}</h3><div class="when">${esc(t.when)} · ${esc(t.p)}</div></div><span class="st">${esc(st)}</span></div><ul>${t.it.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.b)}</a><label class="got"><input type="checkbox" data-t="${t.id}" ${done?'checked':''}>Já comprei</label></div>`}).join('')+'</div>'};
 drawTix();
 document.getElementById('tix').addEventListener('change',e=>{const k=e.target.dataset.t;if(!k)return;tk[k]=e.target.checked;try{localStorage.setItem('gnyc-tix',JSON.stringify(tk))}catch(x){}drawTix()});
 

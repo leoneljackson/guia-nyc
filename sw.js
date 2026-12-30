@@ -1,5 +1,5 @@
 // Guia NYC: funciona offline depois da primeira visita
-const V = 'gnyc-v5';
+const V = 'gnyc-v6';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
