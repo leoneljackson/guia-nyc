@@ -95,9 +95,9 @@ section.view{display:none}section.view.on{display:block}
   </div>
   <div class="hero" id="hero"></div>
   <h2 class="h2">Ingressos</h2>
-  <p class="note" style="margin-top:-8px">O que precisa comprar antes e o que é grátis.</p>
+  <p class="note" style="margin-top:-8px">Só a Broadway é paga. O resto do roteiro é grátis.</p>
   <div id="tix"></div>
-  <div class="card free-list"><div class="lbl">Grátis, sem ingresso</div>Central Park · Times Square · Memorial do 11 de Setembro (área externa) · Battery Park</div>
+  <div class="card free-list"><div class="lbl">Grátis, sem ingresso</div>Central Park · Times Square · Memorial do 11 de Setembro · Balsa de Staten Island (vista da Estátua) · Battery Park</div>
   <h2 class="h2">Próximos passos</h2>
   <div class="next" id="next"></div>
 </section>
@@ -189,7 +189,7 @@ section.view{display:none}section.view.on{display:block}
     <div><span>Nova Jersey → Manhattan</span><b>Trem NJ Transit</b></div>
     <div><span>Dentro de Manhattan</span><b>Metrô</b></div>
     <div><span>Madrugada ou com bagagem</span><b>Uber / Lyft</b></div>
-    <div><span>Estátua da Liberdade</span><b>Barco oficial</b></div>
+    <div><span>Ver a Estátua da Liberdade</span><b>Balsa de Staten Island (grátis)</b></div>
   </div></div>
   <h2 class="h2" style="font-size:20px;margin-top:22px">Como funciona cada um</h2>
   <p class="note" style="margin-top:-8px">Toque para abrir.</p>
@@ -274,9 +274,8 @@ const P=[
  {id:'mj',cat:'sight',n:'MJ · Neil Simon Theatre',t:'Broadway',lat:40.7628,lng:-73.9832,d:'250 W 52nd St.'},
  {id:'wk',cat:'sight',n:'Wicked · Gershwin Theatre',t:'Broadway',lat:40.7625,lng:-73.9850,d:'222 W 51st St.'},
  {id:'cp',cat:'sight',n:'Central Park',t:'Entrada pela 5th Ave com 59th St',lat:40.7644,lng:-73.9730,d:'Bethesda Terrace e The Mall a pé. Em março pode fazer frio.'},
- {id:'wtc',cat:'sight',n:'Memorial 11 de Setembro',t:'Lower Manhattan',lat:40.7115,lng:-74.0134,d:'180 Greenwich St. Piscinas ao ar livre e gratuitas; museu pago.'},
- {id:'lib',cat:'sight',n:'Barco da Estátua da Liberdade',t:'Saída do Battery Park',lat:40.7034,lng:-74.0170,d:'Barco oficial: Statue City Cruises. Compre só no site oficial.'},
- {id:'libnj',cat:'sight',n:'Barco da Estátua (saída NJ)',t:'Liberty State Park',lat:40.7069,lng:-74.0560,d:'Saída pelo lado de Nova Jersey.'},
+ {id:'wtc',cat:'sight',n:'Memorial 11 de Setembro',t:'Lower Manhattan',lat:40.7115,lng:-74.0134,d:'180 Greenwich St. As duas piscinas ao ar livre, grátis e sem ingresso.'},
+ {id:'sif',cat:'sight',n:'Balsa de Staten Island',t:'Grátis · passa em frente à Estátua',lat:40.7013,lng:-74.0131,d:'Whitehall Terminal, 4 South St. Ida e volta em cerca de 1 hora.'},
  {id:'joes',cat:'food',n:'Joe\u2019s Pizza Broadway',t:'Pizza em fatia',lat:40.75468,lng:-73.98703,d:'1435 Broadway.'},
  {id:'andr',cat:'food',n:'Andrews NYC Diner',t:'Café da manhã',lat:40.75172,lng:-73.9898,d:'463 7th Ave, perto da Penn Station.'},
  {id:'margon',cat:'food',n:'Margon',t:'Sanduíche cubano',lat:40.75791,lng:-73.98396,d:'136 W 46th St.'},
@@ -298,7 +297,7 @@ const D=[
  {date:'2027-03-19',w:'Sex',dd:'19',t:'Chegada',a:[['05h20','Saída de São Paulo (GRU)','move'],['23h30','Chegada em Newark (EWR)','move','ewr'],['','AirTrain até a P4 e transfer até o hotel','move']],m:[['Jantar','Lanche rápido na Wawa (24h)','wawa']]},
  {date:'2027-03-20',w:'Sáb',dd:'20',t:'Guitar Center',a:[['10h30','Retirar o pedido na Guitar Center Springfield (Uber, ~20 min)','gc','gcs'],['','Conferir os itens no balcão e comprar o que faltar (veja Info)','gc'],['Noite','Times Square com os letreiros acesos','sight','ts']],m:[['Café','Roc\u2019s Café','rocs'],['Almoço','Dreams Restaurant','dreams'],['Jantar','Joe\u2019s Pizza Broadway','joes']]},
  {date:'2027-03-21',w:'Dom',dd:'21',t:'Manhattan clássica',a:[['Manhã','Central Park','sight','cp'],['Noite','Broadway: Aladdin, MJ ou Wicked (veja Info)','sight','tkts']],m:[['Café','Andrews NYC Diner','andr'],['Almoço','Margon','margon'],['Jantar','Los Tacos No.1','tacos']]},
- {date:'2027-03-22',w:'Seg',dd:'22',t:'Lower Manhattan',a:[['Manhã','Barco da Estátua da Liberdade','sight','lib'],['Tarde','Memorial 11 de Setembro','sight','wtc']],m:[['Café','Johny\u2019s Luncheonette','johny'],['Almoço','Hungry Pearl','pearl'],['Jantar','Golden Mall FiDi','golden']]},
+ {date:'2027-03-22',w:'Seg',dd:'22',t:'Lower Manhattan',a:[['Manhã','Balsa de Staten Island (grátis): vista da Estátua da Liberdade','sight','sif'],['','Wall Street e o Touro, a pé','sight'],['Tarde','Memorial do 11 de Setembro (área externa)','sight','wtc']],m:[['Café','Johny\u2019s Luncheonette','johny'],['Almoço','Hungry Pearl','pearl'],['Jantar','Golden Mall FiDi','golden']]},
  {date:'2027-03-23',w:'Ter',dd:'23',t:'Union Square',free:1,a:[['','Guitar Center 14th St: compras na loja, se precisar','gc','gcm']],m:[['Café','North Avenue Bakery','bakery'],['Almoço','Taboonette','taboon'],['Jantar','DORADO Tacos','dorado']]},
  {date:'2027-03-24',w:'Qua',dd:'24',t:'Dia livre',free:1,a:[['','A definir','sight']],m:[['Café','Roc\u2019s Café','rocs'],['Almoço e jantar','A definir','']]},
  {date:'2027-03-25',w:'Qui',dd:'25',t:'Preparar a volta',a:[['','Montar o case: cordas frouxas, espaços preenchidos','gc'],['Noite','Dormir cedo: saída às 02h30','move']],m:[['Café','North Avenue Bakery','bakery'],['Jantar','Amelia\u2019s','amelia']]},
@@ -306,8 +305,6 @@ const D=[
 ];
 
 const MS=[
- ['2027-02-19','Comprar o barco da Estátua','Site oficial Statue City Cruises · seg 22/03'],
- ['2027-03-08','Comprar o Museu do 11 de Setembro','Horário marcado · seg 22/03 à tarde'],
  ['2027-03-17','Receber o pedido pronto','Peça o e-mail "Ready for Pickup" e o nº do pedido'],
  ['2027-03-19','Embarque para Nova York','05h20 em Guarulhos'],
  ['2027-03-20','Sorteio da Broadway','Inscreva-se hoje para a sessão de domingo']
@@ -324,12 +321,6 @@ const fdate=s=>{const d=ld(s);return d.toLocaleDateString('pt-BR',{day:'2-digit'
 
 // INGRESSOS
 const TIX=[
- {id:'statue',c:'#f59e0b',n:'Estátua da Liberdade',when:'Seg 22/03, manhã',buy:'2027-02-19',p:'Adulto US$ 26 · criança 4–12 US$ 17,30',
-  it:['Compre só no site oficial: Statue City Cruises','Escolha a saída "Battery Park" e um horário até 10h','Quer subir no pedestal ou na coroa? Compre já: esgota meses antes','Cancelamento com reembolso até 24 h antes'],
-  url:'https://www.statuecitycruises.com/',b:'Comprar no site oficial'},
- {id:'museu',c:'#111418',n:'Museu do 11 de Setembro',when:'Seg 22/03, tarde',buy:'2027-03-08',p:'Adulto cerca de US$ 36 · jovens 13–17 pagam menos',
-  it:['O Memorial (as piscinas ao ar livre) é grátis e não precisa de ingresso','O Museu precisa de ingresso com horário marcado, comprado antes','Fecha às terças: não deixe para o dia 23','Reembolso ou troca até 24 h antes no site oficial'],
-  url:'https://www.911memorial.org/visit',b:'Comprar no site oficial'},
  {id:'bway',c:'#e63b2e',n:'Broadway',when:'Dom 21/03, noite',buy:'2027-03-20',p:'Sorteio a partir de US$ 30 · TKTS no dia',
   it:['Sorteio online: inscreva-se na véspera (Aladdin, MJ) ou na bilheteria (Wicked)','Resultado sai por e-mail; pague em até 1 h se ganhar','Não ganhou? Vá ao TKTS da Times Square no dia, com desconto'],
   url:'https://lottery.broadwaydirect.com/',b:'Abrir os sorteios'}
@@ -394,11 +385,11 @@ const MODES=[
   f:[['Preço','Varia com horário e demanda'],['Aeroporto','Embarque no P4'],['Gorjeta','No app, cerca de 15%']],
   st:['Abra o app e confira o endereço de partida no mapa','No aeroporto, vá ao P4 pelo AirTrain e siga as placas "Rideshare"','Confira a placa e o nome do motorista antes de entrar','Para a volta (saída às 02h30), agende a corrida na véspera'],
   w:'Nunca aceite oferta de "táxi" ou carro na porta do terminal: use só o app ou a fila oficial de táxis.'},
- {c:'#f59e0b',ab:'BOAT',n:'Barco da Estátua',t:'Só pela Statue City Cruises',
-  how:'O único barco que desembarca na Estátua da Liberdade e em Ellis Island. Sai do Battery Park (Manhattan) ou do Liberty State Park (NJ). Antes do embarque há revista de segurança, como em aeroporto.',
-  f:[['Adulto','US$ 26'],['Inclui','Ida e volta e as 2 ilhas'],['Chegue','45 min antes']],
-  st:['Compre no site oficial (veja Ingressos em Hoje)','No Battery Park, vá ao Castle Clinton com o QR code no celular','Passe pela segurança e embarque','Fique no lado direito do barco na ida para a melhor foto'],
-  w:'Ignore vendedores na rua oferecendo "Statue tour": só o site oficial e o guichê do Castle Clinton vendem o ingresso autorizado.'}
+ {c:'#f59e0b',ab:'FERRY',n:'Balsa de Staten Island',t:'Grátis, passa em frente à Estátua',
+  how:'Balsa pública que liga Manhattan a Staten Island o dia todo, todos os dias. Não para na ilha da Estátua, mas passa perto dela, com vista dos prédios de Lower Manhattan. Não precisa de ingresso.',
+  f:[['Preço','Grátis'],['Travessia','Cerca de 25 min'],['Ida e volta','Cerca de 1 hora']],
+  st:['Vá ao Whitehall Terminal (metrô 1 até South Ferry, ou R/W até Whitehall St)','Espere no salão; as portas abrem pouco antes da saída','Na ida, fique no lado direito da balsa: é o lado da Estátua','Em Staten Island todos descem; volte ao salão e pegue a próxima balsa para Manhattan'],
+  w:'Golpe comum: vendedores no Battery Park oferecem "barco para a Estátua". A balsa de Staten Island é grátis e não vende nada.'}
 ];
 document.getElementById('modes').innerHTML=MODES.map(m=>`<details class="card mode" style="--c:${m.c}"><summary><span class="ic">${esc(m.ab)}</span><span><b>${esc(m.n)}</b><small>${esc(m.t)}</small></span>${chev}</summary><div class="body"><h4 style="margin-top:0">Como funciona</h4><p class="how">${esc(m.how)}</p><div class="facts">${m.f.map(f=>`<div><span>${esc(f[0])}</span><b>${esc(f[1])}</b></div>`).join('')}</div><h4>Como fazer</h4><div class="steps" style="margin:8px 0 0">${m.st.map((x,i)=>`<div class="step" style="--c:${m.c}"><span class="n">${i+1}</span><span>${esc(x)}</span></div>`).join('')}</div><p class="warn">${esc(m.w)}</p></div></details>`).join('');
 document.getElementById('routes').innerHTML=R.map(r=>`<div class="card"><h3>${esc(r.t)}</h3><div class="steps">${r.s.map((s,i)=>`<div class="step" style="--c:${r.c}"><span class="n">${i+1}</span><span>${esc(s)}</span></div>`).join('')}</div><div class="row">${r.b.map(b=>`<a class="btn" href="${esc(b[1])}" target="_blank" rel="noopener">${esc(b[0])}</a>`).join('')}</div></div>`).join('');
