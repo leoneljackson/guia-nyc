@@ -436,7 +436,20 @@ drawList();
 // NAVEGAÇÃO
 const views=['hoje','roteiro','mapa','transporte','info'];
 const show=()=>{const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'hoje';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('.tab').forEach(t=>{t.classList.toggle('on',t.dataset.v===v);t.toggleAttribute('aria-current',t.dataset.v===v)});window.scrollTo(0,0);if(v==='mapa'){initMap();setTimeout(()=>map&&map.invalidateSize(),60)}};
-addEventListener('hashchange',show);show();
+// Voltar: de qualquer aba vai para Hoje; em Hoje, sai do app
+const cur=()=>views.includes(location.hash.slice(1))?location.hash.slice(1):'hoje';
+const url=v=>location.pathname+location.search+'#'+v;
+{const v0=cur();history.replaceState({base:1},'',url('hoje'));if(v0!=='hoje')history.pushState({sub:1},'',url(v0));}
+const go=v=>{
+ const c=cur();
+ if(v===c){show();return}
+ if(v==='hoje'){if(history.state&&history.state.sub){history.back();return}history.replaceState({base:1},'',url('hoje'));show();return}
+ if(c==='hoje')history.pushState({sub:1},'',url(v));else history.replaceState({sub:1},'',url(v));
+ show();
+};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const v=a.getAttribute('href').slice(1);if(!views.includes(v))return;e.preventDefault();go(v)});
+addEventListener('popstate',show);
+show();
 
 // INSTALAR APP
 {
