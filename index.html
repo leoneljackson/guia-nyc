@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111418">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Guia NYC">
+<title>Guia Nova York 2027</title>
+<meta name="description" content="Guia de viagem de bolso para Nova York: roteiro dia a dia, mapa com pontos, rotas de transporte, Broadway e refeições.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffcc00'/%3E%3Ctext x='32' y='42' font-size='26' font-family='Arial' font-weight='900' text-anchor='middle' fill='%23111418'%3ENY%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffcc00'/%3E%3Ctext x='32' y='42' font-size='26' font-family='Arial' font-weight='900' text-anchor='middle' fill='%23111418'%3ENY%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f6,#0d1014);--card:light-dark(#ffffff,#171b21);--ink:light-dark(#111418,#f1f3f5);--mute:light-dark(#5b6370,#9aa3ae);--line:light-dark(#e5e7eb,#262b33);--y:#ffcc00;--r:#e63b2e;--b:#2563eb;--g:#16a34a;--nav:72px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:800}
+a{color:inherit}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 14px) max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top h1{font-size:20px}
+.top p{margin:2px 0 0;font-size:13px;opacity:.75}
+.chip{background:var(--y);color:#111418;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(var(--nav) + 32px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+section.view{display:none}section.view.on{display:block}
+.h2{font-size:26px;margin:8px 0 14px}
+.card{background:var(--card);border-radius:20px;padding:18px;box-shadow:0 1px 2px rgb(0 0 0/.06),0 6px 20px rgb(0 0 0/.04);margin-bottom:14px}
+.lbl{font-size:13px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;font-size:15px;cursor:pointer}
+.btn.y{background:var(--y);color:#111418}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:focus-visible,.tab:focus-visible,.daychip:focus-visible,.f:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.note{font-size:13px;color:var(--mute)}
+</style>
+<header class="top">
+  <div><h1>Guia Nova York</h1><p>19 a 26 de março de 2027</p></div>
+  <span class="chip" id="chip">–</span>
+</header>
+
+<main>
+
+<style>
+.hero{background:var(--y);color:#111418;border-radius:24px;padding:22px;margin-bottom:14px}
+.hero .k{font-size:14px;font-weight:700;opacity:.7}
+.hero h2{font-size:30px;margin:6px 0 10px}
+.hero ul{margin:0 0 14px;padding-left:20px}
+.hero .btn{background:#111418;color:#ffcc00}
+.next{display:grid;gap:10px}
+.next a{display:flex;align-items:center;gap:14px;text-decoration:none;background:var(--card);border-radius:18px;padding:14px 16px}
+.next b{display:block}
+.next small{color:var(--mute);font-size:14px}
+.dot{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff}
+</style>
+<section class="view" id="v-hoje">
+  <div class="hero" id="hero"></div>
+  <h2 class="h2">Próximos passos</h2>
+  <div class="next" id="next"></div>
+</section>
+
+<style>
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory;margin:0 -4px}
+.daychip{flex:none;scroll-snap-align:start;border:0;border-radius:16px;padding:10px 12px;min-width:66px;background:var(--card);cursor:pointer;text-align:center}
+.daychip b{display:block;font-size:20px;line-height:1.1}
+.daychip span{font-size:12px;color:var(--mute);font-weight:700}
+.daychip.on{background:var(--ink);color:var(--bg)}.daychip.on span{color:inherit;opacity:.75}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 16px 28px}
+.tl li::before{content:"";position:absolute;left:7px;top:8px;bottom:-4px;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl li::after{content:"";position:absolute;left:1px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--c,var(--ink))}
+.tl small{display:block;color:var(--mute);font-size:14px}
+.meal{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.meal:first-of-type{border-top:0}
+.meal .ic{flex:none;width:38px;height:38px;border-radius:12px;background:var(--bg);display:grid;place-items:center}
+.meal .tx{flex:1}
+.meal .tx small{display:block;color:var(--mute);font-size:13px;font-weight:700}
+.meal a.go{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--bg);text-decoration:none}
+.free{display:inline-block;font-size:12px;font-weight:800;background:var(--bg);border-radius:999px;padding:3px 10px;margin-left:6px;vertical-align:middle}
+</style>
+<section class="view" id="v-roteiro">
+  <h2 class="h2">Roteiro</h2>
+  <div class="days" id="days"></div>
+  <div id="dayBody"></div>
+</section>
+
+<style>
+#map{height:min(62vh,560px);border-radius:20px;overflow:hidden;background:var(--card);z-index:1}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px}
+.f{flex:none;border:0;border-radius:999px;padding:9px 14px;background:var(--card);font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:42px}
+.f i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.f.off{opacity:.45}
+.maptools{display:flex;gap:8px;margin:12px 0}
+.leaflet-popup-content{font:14px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;margin:12px 14px}
+.leaflet-popup-content b{font-size:15px}
+.leaflet-popup-content a.btn{color:#fff;background:#111418;min-height:38px;margin-top:8px;font-size:14px}
+.maplist{display:grid;gap:8px;margin-top:12px}
+.maplist button{display:flex;align-items:center;gap:12px;text-align:left;border:0;background:var(--card);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:48px}
+.maplist i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.maplist small{color:var(--mute)}
+</style>
+<section class="view" id="v-mapa">
+  <h2 class="h2">Mapa</h2>
+  <div class="filters" id="filters"></div>
+  <div id="map"></div>
+  <div class="maptools"><button class="btn" id="locBtn" type="button">Onde estou</button><button class="btn ghost" id="fitBtn" type="button">Ver tudo</button></div>
+  <p class="note" id="mapNote">Toque num ponto para ver detalhes e abrir a rota no Google Maps.</p>
+  <div class="maplist" id="mapList"></div>
+</section>
+
+<style>
+.step{display:flex;gap:14px;align-items:flex-start}
+.step .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c,var(--ink));color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.steps{display:grid;gap:12px;margin:12px 0 14px}
+.card h3{font-size:20px;margin-bottom:4px}
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:6px}
+.pay div{background:var(--bg);border-radius:14px;padding:12px}
+.pay b{display:block}
+.pay span{font-size:14px;color:var(--mute)}
+</style>
+<section class="view" id="v-transporte">
+  <h2 class="h2">Transporte</h2>
+  <div id="routes"></div>
+  <div class="card"><h3>Apps para instalar antes</h3><div class="pay">
+    <div><b>Google Maps</b><span>Baixe o mapa offline de Nova York</span></div>
+    <div><b>NJ Transit</b><span>Passagem do trem para Manhattan</span></div>
+    <div><b>Uber / Lyft</b><span>Trechos curtos e de madrugada</span></div>
+    <div><b>Arajet</b><span>Check-in e cartão de embarque</span></div>
+  </div></div>
+</section>
+
+<style>
+.show{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.show:first-of-type{border-top:0}
+.show .pr{grid-row:span 3;align-self:start;background:var(--y);color:#111418;font-weight:800;border-radius:14px;padding:10px 12px;text-align:center;font-size:20px;line-height:1}
+.show .pr small{display:block;font-size:11px;font-weight:700;margin-top:4px}
+.show b{font-size:18px}
+.show span{font-size:14px;color:var(--mute)}
+.check label{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);cursor:pointer;min-height:48px}
+.check label:first-of-type{border-top:0}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--g)}
+.check input:checked+span{text-decoration:line-through;color:var(--mute)}
+.big{font-size:40px;font-weight:800;line-height:1;margin:4px 0}
+.tel{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.tel:first-of-type{border-top:0}
+.tel b{font-size:17px;white-space:nowrap}
+.tel .blank{color:var(--mute);font-style:italic;font-weight:600}
+.info ul{margin:6px 0 0;padding-left:20px}.info li{margin:4px 0}
+</style>
+<section class="view" id="v-info">
+  <h2 class="h2">Informações</h2>
+  <div class="card"><h3>Broadway em conta</h3><p class="note" style="margin:2px 0 6px">Em cartaz em março/2027. Sorteio não é garantido: se não ganhar, tente o TKTS da Times Square no mesmo dia.</p><div id="shows"></div><div class="row" style="margin-top:6px"><a class="btn y" href="https://lottery.broadwaydirect.com/" target="_blank" rel="noopener">Sorteios Broadway Direct</a></div></div>
+  <div class="card check"><h3>Compras na Guitar Center</h3><p class="note" style="margin:2px 0 6px">Marque conforme for avançando. Fica salvo só neste celular.</p><div id="check"></div></div>
+  <div class="card info"><h3>Volta ao Brasil</h3><div class="lbl" style="margin-top:8px">Cota da alfândega, por pessoa, chegando de avião</div><div class="big">US$ 1.000</div><ul><li>Acima da cota: 50% de imposto sobre o excedente. Declare na e-DBV.</li><li>Sem declarar e ser pego: mais 50% de multa.</li><li>Guitarra na Arajet: vai despachada, no hard case, até 32 kg. Afrouxe as cordas.</li><li>Pedais e encordoamentos na bagagem de mão.</li></ul></div>
+  <div class="card"><h3>Emergência e contatos</h3><div id="tels"></div></div>
+  <p class="note">Protótipo de teste. Preços e regras de dez/2026: confira antes de viajar.</p>
+</section>
+
+</main>
+
+<style>
+.navb{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;font-size:12px;font-weight:700;color:var(--mute);min-height:56px;border-radius:14px}
+.tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--ink)}
+.tab.on svg{stroke:var(--ink)}
+.tab.on span{background:var(--y);color:#111418;border-radius:999px;padding:0 8px}
+</style>
+<nav class="navb" aria-label="Seções">
+  <a class="tab" href="#hoje" data-v="hoje"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Hoje</span></a>
+  <a class="tab" href="#roteiro" data-v="roteiro"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Roteiro</span></a>
+  <a class="tab" href="#mapa" data-v="mapa"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Mapa</span></a>
+  <a class="tab" href="#transporte" data-v="transporte"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/></svg><span>Transporte</span></a>
+  <a class="tab" href="#info" data-v="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Info</span></a>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const route=(lat,lng,mode='transit')=>`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=${mode}`;
+const C={sight:'#e63b2e',gc:'#2563eb',food:'#16a34a',move:'#111418'};
+const CAT={sight:'Passeios',gc:'Guitar Center',food:'Comida',move:'Transporte'};
+const ICON={cafe:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg>',meal:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-3 4-3 7h3v11"/></svg>',arrow:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'};
+
+// Pontos (coordenadas aproximadas)
+const P=[
+ {id:'ewr',cat:'move',n:'Aeroporto de Newark (EWR)',t:'Chegada e partida · AirTrain',lat:40.6895,lng:-74.1745,d:'Chegada sex 19/03 às 23h30, partida sex 26/03 às 05h30.'},
+ {id:'penn',cat:'move',n:'Penn Station',t:'Trem NJ Transit chega aqui',lat:40.7506,lng:-73.9935,d:'Porta de entrada em Manhattan vindo de Nova Jersey.'},
+ {id:'gcs',cat:'gc',n:'Guitar Center Springfield',t:'Retirada sáb 20/03, 10h30',lat:40.68637,lng:-74.31853,d:'160 US-22, Springfield, NJ · +1 973-921-0677',mode:'driving'},
+ {id:'gcm',cat:'gc',n:'Guitar Center 14th St',t:'Union Square',lat:40.73674,lng:-73.99475,d:'25 W 14th St · +1 212-463-7500'},
+ {id:'ts',cat:'sight',n:'Times Square',t:'Melhor à noite',lat:40.7580,lng:-73.9855,d:'Broadway com 7th Ave, W 42nd a 47th St.'},
+ {id:'tkts',cat:'sight',n:'TKTS (Broadway)',t:'Ingressos com desconto no dia',lat:40.7590,lng:-73.9845,d:'Guichê na Duffy Square, Times Square.'},
+ {id:'ala',cat:'sight',n:'Aladdin · New Amsterdam Theatre',t:'Broadway',lat:40.7562,lng:-73.9879,d:'214 W 42nd St.'},
+ {id:'mj',cat:'sight',n:'MJ · Neil Simon Theatre',t:'Broadway',lat:40.7628,lng:-73.9832,d:'250 W 52nd St.'},
+ {id:'wk',cat:'sight',n:'Wicked · Gershwin Theatre',t:'Broadway',lat:40.7625,lng:-73.9850,d:'222 W 51st St.'},
+ {id:'cp',cat:'sight',n:'Central Park',t:'Entrada pela 5th Ave com 59th St',lat:40.7644,lng:-73.9730,d:'Bethesda Terrace e The Mall a pé. Em março pode fazer frio.'},
+ {id:'wtc',cat:'sight',n:'Memorial 11 de Setembro',t:'Lower Manhattan',lat:40.7115,lng:-74.0134,d:'180 Greenwich St. Piscinas ao ar livre e gratuitas; museu pago.'},
+ {id:'lib',cat:'sight',n:'Barco da Estátua da Liberdade',t:'Saída do Battery Park',lat:40.7034,lng:-74.0170,d:'Barco oficial: Statue City Cruises. Compre só no site oficial.'},
+ {id:'libnj',cat:'sight',n:'Barco da Estátua (saída NJ)',t:'Liberty State Park',lat:40.7069,lng:-74.0560,d:'Saída pelo lado de Nova Jersey.'},
+ {id:'joes',cat:'food',n:'Joe\u2019s Pizza Broadway',t:'Pizza em fatia',lat:40.75468,lng:-73.98703,d:'1435 Broadway.'},
+ {id:'andr',cat:'food',n:'Andrews NYC Diner',t:'Café da manhã',lat:40.75172,lng:-73.9898,d:'463 7th Ave, perto da Penn Station.'},
+ {id:'margon',cat:'food',n:'Margon',t:'Sanduíche cubano',lat:40.75791,lng:-73.98396,d:'136 W 46th St.'},
+ {id:'tacos',cat:'food',n:'Los Tacos No.1',t:'Tacos',lat:40.7574,lng:-73.98746,d:'229 W 43rd St.'},
+ {id:'johny',cat:'food',n:'Johny\u2019s Luncheonette',t:'Café da manhã',lat:40.74444,lng:-73.99306,d:'124 W 25th St.'},
+ {id:'pearl',cat:'food',n:'Hungry Pearl',t:'Praça de alimentação',lat:40.70375,lng:-74.00982,d:'100 Pearl St.'},
+ {id:'golden',cat:'food',n:'Golden Mall FiDi',t:'Comida asiática',lat:40.70659,lng:-74.013,d:'47 Broadway.'},
+ {id:'taboon',cat:'food',n:'Taboonette',t:'Mediterrâneo',lat:40.73461,lng:-73.99282,d:'30 E 13th St.'},
+ {id:'dorado',cat:'food',n:'DORADO Tacos',t:'Tacos e quesadillas',lat:40.73394,lng:-73.99319,d:'28 E 12th St.'},
+ {id:'rocs',cat:'food',n:'Roc\u2019s Café',t:'Café da manhã · Elizabeth, NJ',lat:40.67792,lng:-74.19879,d:'1020 North Ave, Elizabeth. Abre às 5h.'},
+ {id:'bakery',cat:'food',n:'North Avenue Bakery',t:'Pastel de nata · Elizabeth, NJ',lat:40.67824,lng:-74.19943,d:'1034 North Ave, Elizabeth.'},
+ {id:'dreams',cat:'food',n:'Dreams Restaurant',t:'Colombiano · Elizabeth, NJ',lat:40.67817,lng:-74.1996,d:'1036 North Ave, Elizabeth. Até 17h.'},
+ {id:'wawa',cat:'food',n:'Wawa',t:'Conveniência 24h · Elizabeth, NJ',lat:40.67309,lng:-74.19959,d:'595 Spring St, Elizabeth.'},
+ {id:'amelia',cat:'food',n:'Amelia\u2019s',t:'Jantar · Hilton Newark Airport',lat:40.68678,lng:-74.19405,d:'1170 Spring St, Elizabeth.'}
+];
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+
+const D=[
+ {date:'2027-03-19',w:'Sex',dd:'19',t:'Chegada',a:[['05h20','Saída de São Paulo (GRU)','move'],['23h30','Chegada em Newark (EWR)','move','ewr'],['','AirTrain até a P4 e transfer até o hotel','move']],m:[['Jantar','Lanche rápido na Wawa (24h)','wawa']]},
+ {date:'2027-03-20',w:'Sáb',dd:'20',t:'Guitar Center',a:[['10h30','Retirada na Guitar Center Springfield (Uber, ~20 min)','gc','gcs'],['','Testar guitarra e pedais na loja; comprar o case, se faltar','gc'],['Noite','Times Square com os letreiros acesos','sight','ts']],m:[['Café','Roc\u2019s Café','rocs'],['Almoço','Dreams Restaurant','dreams'],['Jantar','Joe\u2019s Pizza Broadway','joes']]},
+ {date:'2027-03-21',w:'Dom',dd:'21',t:'Manhattan clássica',a:[['Manhã','Central Park','sight','cp'],['Noite','Broadway: Aladdin, MJ ou Wicked (veja Info)','sight','tkts']],m:[['Café','Andrews NYC Diner','andr'],['Almoço','Margon','margon'],['Jantar','Los Tacos No.1','tacos']]},
+ {date:'2027-03-22',w:'Seg',dd:'22',t:'Lower Manhattan',a:[['Manhã','Barco da Estátua da Liberdade','sight','lib'],['Tarde','Memorial 11 de Setembro','sight','wtc']],m:[['Café','Johny\u2019s Luncheonette','johny'],['Almoço','Hungry Pearl','pearl'],['Jantar','Golden Mall FiDi','golden']]},
+ {date:'2027-03-23',w:'Ter',dd:'23',t:'Union Square',free:1,a:[['','Guitar Center 14th St e arredores','gc','gcm']],m:[['Café','North Avenue Bakery','bakery'],['Almoço','Taboonette','taboon'],['Jantar','DORADO Tacos','dorado']]},
+ {date:'2027-03-24',w:'Qua',dd:'24',t:'Dia livre',free:1,a:[['','A definir','sight']],m:[['Café','Roc\u2019s Café','rocs'],['Almoço e jantar','A definir','']]},
+ {date:'2027-03-25',w:'Qui',dd:'25',t:'Preparar a volta',a:[['','Últimas pendências de compra','gc'],['','Montar o case: cordas frouxas, espaços preenchidos','gc'],['Noite','Dormir cedo: saída às 02h30','move']],m:[['Café','North Avenue Bakery','bakery'],['Jantar','Amelia\u2019s','amelia']]},
+ {date:'2027-03-26',w:'Sex',dd:'26',t:'Partida',a:[['02h30','Saída para o aeroporto','move'],['05h30','Voo de Newark (EWR)','move','ewr'],['22h30','Chegada em São Paulo (GRU)','move']],m:[['Café','No aeroporto, depois da segurança','']]}
+];
+
+const MS=[
+ ['2027-02-22','Nova pesquisa de preços','Guitarra, pedal, encordoamentos e case'],
+ ['2027-03-01','Fazer os pedidos','Janela de 01 a 05/03, retirada em Springfield'],
+ ['2027-03-05','Último dia para pedir','Depois disso o prazo fica apertado'],
+ ['2027-03-15','Conferir "Ready for Pickup"','E-mail da Guitar Center'],
+ ['2027-03-19','Embarque para Nova York','05h20 em Guarulhos']
+];
+
+const ld=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const diff=s=>Math.round((ld(s)-today)/864e5);
+const fdate=s=>{const d=ld(s);return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})};
+
+// chip
+{const n=diff('2027-03-19'),e=diff('2027-03-26');document.getElementById('chip').textContent=n>1?`faltam ${n} dias`:n===1?'é amanhã':e>=0?'em viagem':'viagem concluída'}
+
+// HOJE
+const tripDay=D.find(x=>diff(x.date)===0);
+const hero=document.getElementById('hero');
+const dayHtml=(x)=>`<ul>${x.a.map(a=>`<li>${a[0]?`<b>${esc(a[0])}</b> · `:''}${esc(a[1])}</li>`).join('')}</ul>`;
+if(tripDay){hero.innerHTML=`<div class="k">Hoje · ${esc(tripDay.w)} ${esc(tripDay.dd)}/03</div><h2>${esc(tripDay.t)}</h2>${dayHtml(tripDay)}<a class="btn" href="#roteiro" data-day="${tripDay.date}">Ver o dia completo</a>`}
+else{const n=diff('2027-03-19');const ms=MS.find(m=>diff(m[0])>=0);hero.innerHTML=n>0?`<div class="k">Faltam ${n} dias para a viagem</div><h2>${ms?esc(ms[1]):'Boa viagem!'}</h2><p style="margin:0 0 14px">${ms?esc(fdate(ms[0])+' · '+ms[2]):''}</p><a class="btn" href="#roteiro">Ver o roteiro</a>`:`<div class="k">Viagem concluída</div><h2>Até a próxima!</h2><a class="btn" href="#roteiro">Rever o roteiro</a>`}
+const nx=document.getElementById('next');
+const upcoming=[...MS.map(m=>({date:m[0],t:m[1],s:m[2]})),...D.map(x=>({date:x.date,t:`${x.w} ${x.dd}/03 · ${x.t}`,s:x.a.map(a=>a[1]).slice(0,2).join(' · '),day:1}))].filter(x=>diff(x.date)>=0).sort((a,b)=>ld(a.date)-ld(b.date)).slice(tripDay?1:0,tripDay?4:4);
+nx.innerHTML=upcoming.length?upcoming.map(u=>{const d=ld(u.date);return `<a href="${u.day?'#roteiro':'#hoje'}" ${u.day?`data-day="${u.date}"`:''}><span class="dot" style="background:${u.day?'#e63b2e':'#111418'}">${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}</span><span><b>${esc(u.t)}</b><small>${esc(u.s)}</small></span></a>`}).join(''):'<p class="note">Nada pendente.</p>';
+
+// ROTEIRO
+let curDay=(tripDay||D[0]).date;
+const drawDays=()=>{
+ document.getElementById('days').innerHTML=D.map(x=>`<button type="button" class="daychip${x.date===curDay?' on':''}" data-d="${x.date}"><span>${esc(x.w)}</span><b>${esc(x.dd)}</b></button>`).join('');
+ const x=D.find(y=>y.date===curDay);
+ document.getElementById('dayBody').innerHTML=`<div class="card"><div class="lbl">${esc(x.w)} ${esc(x.dd)}/03</div><h3 style="font-size:24px;margin-bottom:14px">${esc(x.t)}${x.free?'<span class="free">sugestão</span>':''}</h3><ul class="tl">${x.a.map(a=>{const p=a[3]&&byId[a[3]];return `<li style="--c:${C[a[2]]}">${a[0]?`<small>${esc(a[0])}</small>`:''}${esc(a[1])}${p?` · <a href="${route(p.lat,p.lng,p.mode)}" target="_blank" rel="noopener">rota</a>`:''}</li>`}).join('')}</ul></div><div class="card"><h3 style="margin-bottom:6px">Refeições</h3>${x.m.map(m=>{const p=m[2]&&byId[m[2]];return `<div class="meal"><span class="ic">${m[0]==='Café'?ICON.cafe:ICON.meal}</span><span class="tx"><small>${esc(m[0])}</small>${esc(m[1])}${p?`<br><span class="note">${esc(p.d)}</span>`:''}</span>${p?`<a class="go" href="${route(p.lat,p.lng,'walking')}" target="_blank" rel="noopener" aria-label="Rota até ${esc(m[1])}">${ICON.arrow}</a>`:''}</div>`}).join('')}</div>`;
+};
+drawDays();
+document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('.daychip');if(!b)return;curDay=b.dataset.d;drawDays();try{localStorage.setItem('gnyc-day',curDay)}catch(x){}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-day]');if(a){curDay=a.dataset.day;drawDays()}});
+
+// TRANSPORTE
+const R=[
+ {c:'#111418',t:'Aeroporto → hotel',s:['Imigração, bagagem e alfândega','AirTrain até a estação P4 (grátis)','Transfer gratuito do hotel, 24h, a cada ~30 min','Cansados? Uber/Lyft leva uns 10 min'],b:[['AirTrain P4 no mapa','https://www.google.com/maps/search/?api=1&query=Newark+Airport+AirTrain+Station+P4']]},
+ {c:'#e63b2e',t:'Nova Jersey → Manhattan',s:['Trem NJ Transit até a New York Penn Station (~30 min)','Compre a passagem no app NJ Transit','Na Penn Station, siga a pé ou de metrô'],b:[['Rota até a Penn Station',route(40.7506,-73.9935)]]},
+ {c:'#2563eb',t:'Metrô de Nova York',s:['Pague encostando o cartão por aproximação ou o celular na catraca (OMNY)','Use sempre o mesmo cartão','Times Square → GC 14th St: linhas 1/2/3 sentido Downtown, 3 paradas'],b:[['Rota até a GC 14th St',route(40.73674,-73.99475)]]},
+ {c:'#16a34a',t:'Volta · sex 26/03',s:['Saia do hotel até 02h30 (voo às 05h30)','Transfer até a P4 e AirTrain até o terminal, ou Uber','Guitarra despachada no case; pedais na bagagem de mão'],b:[['Rota até o EWR',route(40.6895,-74.1745,'driving')]]}
+];
+document.getElementById('routes').innerHTML=R.map(r=>`<div class="card"><h3>${esc(r.t)}</h3><div class="steps">${r.s.map((s,i)=>`<div class="step" style="--c:${r.c}"><span class="n">${i+1}</span><span>${esc(s)}</span></div>`).join('')}</div><div class="row">${r.b.map(b=>`<a class="btn" href="${esc(b[1])}" target="_blank" rel="noopener">${esc(b[0])}</a>`).join('')}</div></div>`).join('');
+
+// INFO
+const S=[['US$ 35','sorteio','Aladdin','New Amsterdam Theatre · a partir de US$ 68,25','Sorteio online: das 19h da véspera às 8h30 do dia'],['US$ 49','sorteio','MJ','Neil Simon Theatre · a partir de US$ 64,75','Sorteio online: na véspera, das 9h às 15h'],['US$ 30','sorteio','Wicked','Gershwin Theatre','Sorteio presencial: inscrição 2h30 antes da sessão']];
+document.getElementById('shows').innerHTML=S.map(s=>`<div class="show"><div class="pr">${esc(s[0])}<small>${esc(s[1])}</small></div><b>${esc(s[2])}</b><span>${esc(s[3])}</span><span>${esc(s[4])}</span></div>`).join('');
+const K=[['pesq','Nova pesquisa de preços (22/02)'],['ped','Pedidos feitos (até 05/03)'],['ready','E-mail "Ready for Pickup" recebido'],['ret','Retirada em Springfield'],['case','Hard case comprado'],['edbv','e-DBV preenchida, se passar da cota']];
+let ck={};try{ck=JSON.parse(localStorage.getItem('gnyc-check')||'{}')}catch(e){}
+document.getElementById('check').innerHTML=K.map(k=>`<label><input type="checkbox" id="ck-${k[0]}" data-k="${k[0]}" ${ck[k[0]]?'checked':''}><span>${esc(k[1])}</span></label>`).join('');
+document.getElementById('check').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;ck[k]=e.target.checked;try{localStorage.setItem('gnyc-check',JSON.stringify(ck))}catch(x){}});
+const T=[['911','Emergência nos EUA'],['+1 973-921-0677','GC Springfield'],['+1 212-463-7500','GC 14th St'],['+1 866-498-7882','Atendimento Guitar Center'],['','Consulado do Brasil em NY'],['','Seguro-viagem']];
+document.getElementById('tels').innerHTML=T.map(t=>`<div class="tel"><span>${esc(t[1])}</span>${t[0]?`<a href="tel:${t[0].replace(/[^+\d]/g,'')}"><b>${esc(t[0])}</b></a>`:'<span class="blank">a preencher</span>'}</div>`).join('');
+
+// MAPA
+let map=null,layers={},on={sight:1,gc:1,food:1,move:1},me=null;
+const drawList=()=>{document.getElementById('mapList').innerHTML=P.filter(p=>on[p.cat]).map(p=>`<button type="button" data-p="${p.id}" style="--c:${C[p.cat]}"><i></i><span><b>${esc(p.n)}</b><br><small>${esc(p.t)}</small></span></button>`).join('')};
+document.getElementById('filters').innerHTML=Object.keys(CAT).map(k=>`<button type="button" class="f" data-c="${k}" style="--c:${C[k]}"><i></i>${CAT[k]}</button>`).join('');
+const pop=p=>`<b>${esc(p.n)}</b><br>${esc(p.t)}<br><span style="color:#5b6370">${esc(p.d)}</span><br><a class="btn" href="${route(p.lat,p.lng,p.mode)}" target="_blank" rel="noopener">Como chegar</a>`;
+const initMap=()=>{
+ if(map||typeof L==='undefined'){if(typeof L==='undefined')document.getElementById('mapNote').textContent='O mapa não carregou (sem internet?). A lista abaixo continua funcionando.';return}
+ map=L.map('map',{zoomControl:true}).setView([40.735,-74.06],11);
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+ Object.keys(CAT).forEach(k=>layers[k]=L.layerGroup().addTo(map));
+ P.forEach(p=>{p.mk=L.circleMarker([p.lat,p.lng],{radius:9,color:'#fff',weight:2,fillColor:C[p.cat],fillOpacity:1}).bindPopup(pop(p)).addTo(layers[p.cat])});
+ fit();
+};
+const fit=()=>{if(!map)return;const pts=P.filter(p=>on[p.cat]).map(p=>[p.lat,p.lng]);if(pts.length)map.fitBounds(pts,{padding:[30,30]})};
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('.f');if(!b)return;const k=b.dataset.c;on[k]=!on[k];b.classList.toggle('off',!on[k]);if(map){on[k]?layers[k].addTo(map):map.removeLayer(layers[k])}drawList()});
+document.getElementById('mapList').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b||!map)return;const p=byId[b.dataset.p];map.setView([p.lat,p.lng],16);p.mk.openPopup();document.getElementById('map').scrollIntoView({behavior:'smooth',block:'center'})});
+document.getElementById('fitBtn').addEventListener('click',fit);
+document.getElementById('locBtn').addEventListener('click',()=>{
+ const note=document.getElementById('mapNote');
+ if(!navigator.geolocation){note.textContent='Este navegador não informa a localização.';return}
+ note.textContent='Procurando sua localização…';
+ navigator.geolocation.getCurrentPosition(pos=>{const ll=[pos.coords.latitude,pos.coords.longitude];if(!map)return;if(me)me.setLatLng(ll);else me=L.circleMarker(ll,{radius:10,color:'#fff',weight:3,fillColor:'#ffcc00',fillOpacity:1}).addTo(map).bindPopup('Você está aqui');map.setView(ll,15);me.openPopup();note.textContent='Ponto amarelo: você.'},()=>{note.textContent='Não foi possível obter a localização. Verifique a permissão do navegador.'},{enableHighAccuracy:true,timeout:10000});
+});
+drawList();
+
+// NAVEGAÇÃO
+const views=['hoje','roteiro','mapa','transporte','info'];
+const show=()=>{const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'hoje';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('.tab').forEach(t=>{t.classList.toggle('on',t.dataset.v===v);t.toggleAttribute('aria-current',t.dataset.v===v)});window.scrollTo(0,0);if(v==='mapa'){initMap();setTimeout(()=>map&&map.invalidateSize(),60)}};
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
